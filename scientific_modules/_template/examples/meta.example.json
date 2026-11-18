@@ -1,0 +1,24 @@
+{
+  "task_id": "00000000-0000-0000-0000-000000000001",
+  "service_code": "_template",
+  "case": {
+    "id": "00000000-0000-0000-0000-0000000000aa",
+    "label": "Demo subject",
+    "subject_name": "Demo subject",
+    "subject_contact": "demo@example.com",
+    "subject_dob": "1990-01-01",
+    "external_task_id": null
+  },
+  "vcf": {
+    "original_name": "sample.vcf.gz",
+    "sample_name": "sampleA",
+    "genome_build": "hg38",
+    "panel": "WGS",
+    "size_bytes": 1024,
+    "checksum_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  },
+  "intake": {
+    "clinical_note": "Example note from the browser form."
+  },
+  "module": {}
+}

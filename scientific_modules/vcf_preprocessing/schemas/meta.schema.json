@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ors-scientific-module-meta",
+  "title": "Task meta.json",
+  "type": "object",
+  "required": ["task_id", "service_code", "case", "vcf", "intake"],
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "description": "Must equal portal jobs.id"
+    },
+    "service_code": { "type": "string" },
+    "case": {
+      "type": "object",
+      "required": ["id", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "subject_name": { "type": ["string", "null"] },
+        "subject_contact": { "type": ["string", "null"] },
+        "subject_dob": { "type": ["string", "null"] },
+        "external_task_id": { "type": ["string", "null"] }
+      }
+    },
+    "vcf": {
+      "type": "object",
+      "required": ["original_name", "sample_name", "genome_build", "panel"],
+      "additionalProperties": false,
+      "properties": {
+        "original_name": { "type": "string" },
+        "sample_name": { "type": "string" },
+        "genome_build": { "type": "string" },
+        "panel": { "type": "string" },
+        "size_bytes": { "type": "integer" },
+        "checksum_sha256": { "type": "string" }
+      }
+    },
+    "intake": {
+      "type": "object",
+      "description": "Service-specific fields from the browser (plugin intake_fields)",
+      "additionalProperties": { "type": "string" }
+    },
+    "module": {
+      "type": "object",
+      "description": "Optional module-private keys; do not duplicate case/vcf/intake",
+      "additionalProperties": true
+    }
+  }
+}

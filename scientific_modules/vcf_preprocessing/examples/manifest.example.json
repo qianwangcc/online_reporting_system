@@ -1,0 +1,35 @@
+{
+  "task_id": "00000000-0000-0000-0000-00000000pre1",
+  "service_code": "vcf_preprocessing",
+  "status": "succeeded",
+  "error_message": null,
+  "artifacts": [
+    {
+      "id": "report_html",
+      "kind": "html",
+      "path": "output/final/report.html",
+      "role": "final",
+      "display": true,
+      "label": "Preprocessing summary",
+      "size_bytes": 1200
+    },
+    {
+      "id": "qc_summary",
+      "kind": "json",
+      "path": "output/intermediate/qc_summary.json",
+      "role": "intermediate",
+      "display": true,
+      "label": "QC summary",
+      "size_bytes": 400
+    },
+    {
+      "id": "preprocess_log",
+      "kind": "json",
+      "path": "output/intermediate/preprocess_steps.json",
+      "role": "intermediate",
+      "display": false,
+      "label": "Step log",
+      "size_bytes": 200
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "task_id": "00000000-0000-0000-0000-000000000001",
+  "service_code": "_template",
+  "status": "succeeded",
+  "error_message": null,
+  "artifacts": [
+    {
+      "id": "report_html",
+      "kind": "html",
+      "path": "output/final/report.html",
+      "role": "final",
+      "display": true,
+      "label": "HTML report",
+      "size_bytes": 1200
+    },
+    {
+      "id": "report_pdf",
+      "kind": "pdf",
+      "path": "output/final/report.pdf",
+      "role": "final",
+      "display": true,
+      "label": "PDF report",
+      "size_bytes": 2400
+    },
+    {
+      "id": "qc_summary",
+      "kind": "json",
+      "path": "output/intermediate/qc_summary.json",
+      "role": "intermediate",
+      "display": false,
+      "label": "QC summary",
+      "size_bytes": 80
+    }
+  ]
+}

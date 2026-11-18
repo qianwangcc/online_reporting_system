@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="980" viewBox="0 0 1400 980">
+  <rect fill="#f4f1ea" width="1400" height="980"/>
+  <text x="40" y="40" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">Standard Genetics Reporting - workflow</text>
+  <text x="40" y="62" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Partner web portal + customer app delivery / VCF prep / science modules / stored PDF once — see docs/workflow.md</text>
+
+  <rect x="40" y="90" width="180" height="200" rx="8" fill="#fffcf7" stroke="#cfc6b6"/>
+  <text x="55" y="115" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">Actors</text>
+  <rect x="55" y="130" width="150" height="32" rx="6" fill="#fff" stroke="#0e5f5c"/>
+  <text x="130" y="150" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Partner / business</text>
+  <rect x="55" y="170" width="150" height="32" rx="6" fill="#fff" stroke="#0e5f5c"/>
+  <text x="130" y="190" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Ops / admin</text>
+  <rect x="55" y="210" width="150" height="32" rx="6" fill="#fff" stroke="#0e5f5c"/>
+  <text x="130" y="230" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Physician / clinician</text>
+  <rect x="55" y="250" width="150" height="28" rx="6" fill="#f0f4f8" stroke="#3d4f63"/>
+  <text x="130" y="268" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Customer via app</text>
+
+  <rect x="250" y="90" width="860" height="150" rx="8" fill="#fffcf7" stroke="#cfc6b6"/>
+  <text x="265" y="115" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">1. Partner portal journey (website)</text>
+  <rect x="270" y="135" width="95" height="70" rx="6" fill="#e7f3f2" stroke="#0e5f5c"/>
+  <text x="317" y="165" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Sign in</text>
+  <text x="317" y="182" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">partner / ops</text>
+  <rect x="390" y="135" width="95" height="70" rx="6" fill="#e7f3f2" stroke="#0e5f5c"/>
+  <text x="437" y="158" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Credits</text>
+  <text x="437" y="175" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">admin /</text>
+  <text x="437" y="190" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">contract</text>
+  <rect x="510" y="135" width="100" height="70" rx="6" fill="#e7f3f2" stroke="#0e5f5c"/>
+  <text x="560" y="158" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Choose</text>
+  <text x="560" y="175" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">science</text>
+  <text x="560" y="190" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">module</text>
+  <rect x="635" y="135" width="100" height="70" rx="6" fill="#e7f3f2" stroke="#0e5f5c"/>
+  <text x="685" y="158" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Upload VCF</text>
+  <text x="685" y="175" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">in browser</text>
+  <text x="685" y="190" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">+ meta</text>
+  <rect x="760" y="135" width="100" height="70" rx="6" fill="#e7f3f2" stroke="#0e5f5c"/>
+  <text x="810" y="158" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Run science</text>
+  <text x="810" y="175" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">queued job</text>
+  <text x="810" y="190" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">workers</text>
+  <rect x="885" y="135" width="100" height="70" rx="6" fill="#e7f3f2" stroke="#0e5f5c"/>
+  <text x="935" y="158" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Store PDF</text>
+  <text x="935" y="175" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">once</text>
+  <text x="935" y="190" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">(+ JSON)</text>
+  <rect x="1010" y="135" width="80" height="70" rx="6" fill="#e7f3f2" stroke="#0e5f5c"/>
+  <text x="1050" y="158" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">App open</text>
+  <text x="1050" y="175" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">customer</text>
+  <text x="1050" y="190" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">download</text>
+  <line x1="365" y1="170" x2="390" y2="170" stroke="#3d4f63" stroke-width="1.6"/>
+  <line x1="485" y1="170" x2="510" y2="170" stroke="#3d4f63" stroke-width="1.6"/>
+  <line x1="610" y1="170" x2="635" y2="170" stroke="#3d4f63" stroke-width="1.6"/>
+  <line x1="735" y1="170" x2="760" y2="170" stroke="#3d4f63" stroke-width="1.6"/>
+  <line x1="860" y1="170" x2="885" y2="170" stroke="#3d4f63" stroke-width="1.6"/>
+  <line x1="985" y1="170" x2="1010" y2="170" stroke="#3d4f63" stroke-width="1.6"/>
+
+  <rect x="1140" y="90" width="220" height="200" rx="8" fill="#fffcf7" stroke="#cfc6b6"/>
+  <text x="1155" y="115" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">Credits and delivery</text>
+  <rect x="1155" y="130" width="190" height="28" rx="6" fill="#fff" stroke="#0e5f5c"/>
+  <text x="1250" y="148" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Service catalog</text>
+  <rect x="1155" y="168" width="190" height="28" rx="6" fill="#fff" stroke="#0e5f5c"/>
+  <text x="1250" y="186" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Web checkout OFF</text>
+  <rect x="1155" y="206" width="190" height="28" rx="6" fill="#fff" stroke="#0e5f5c"/>
+  <text x="1250" y="224" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Admin / contract credits</text>
+  <rect x="1155" y="244" width="190" height="28" rx="6" fill="#fff" stroke="#0e5f5c"/>
+  <text x="1250" y="262" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">App opens stored PDF</text>
+
+  <rect x="40" y="320" width="320" height="220" rx="8" fill="#fffcf7" stroke="#cfc6b6"/>
+  <text x="55" y="345" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">2. Platform spine</text>
+  <rect x="55" y="360" width="140" height="36" rx="6" fill="#f0f4f8" stroke="#3d4f63"/>
+  <text x="125" y="382" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">HTTP API /api</text>
+  <rect x="205" y="360" width="140" height="36" rx="6" fill="#f0f4f8" stroke="#3d4f63"/>
+  <text x="275" y="382" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Auth + roles</text>
+  <rect x="55" y="410" width="140" height="36" rx="6" fill="#f0f4f8" stroke="#3d4f63"/>
+  <text x="125" y="432" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Case / sample id</text>
+  <rect x="205" y="410" width="140" height="36" rx="6" fill="#f0f4f8" stroke="#3d4f63"/>
+  <text x="275" y="432" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Job queue</text>
+  <rect x="55" y="460" width="140" height="36" rx="6" fill="#f0f4f8" stroke="#3d4f63"/>
+  <text x="125" y="482" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Object storage</text>
+  <rect x="205" y="460" width="140" height="36" rx="6" fill="#f0f4f8" stroke="#3d4f63"/>
+  <text x="275" y="475" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Workers</text>
+  <text x="275" y="490" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">short / long</text>
+  <text x="200" y="525" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">Postgres / storage / audit log</text>
+
+  <rect x="390" y="320" width="520" height="120" rx="8" fill="#fffcf7" stroke="#cfc6b6"/>
+  <text x="405" y="345" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">3. Shared VCF prep (all modules)</text>
+  <rect x="410" y="365" width="110" height="50" rx="6" fill="#fff" stroke="#0e5f5c"/>
+  <text x="465" y="385" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Upload +</text>
+  <text x="465" y="402" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">integrity</text>
+  <rect x="545" y="365" width="110" height="50" rx="6" fill="#fff" stroke="#0e5f5c"/>
+  <text x="600" y="385" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Validate</text>
+  <text x="600" y="402" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">header/panel</text>
+  <rect x="680" y="365" width="100" height="50" rx="6" fill="#fff" stroke="#0e5f5c"/>
+  <text x="730" y="385" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">liftOver</text>
+  <text x="730" y="402" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">optional</text>
+  <rect x="805" y="365" width="90" height="50" rx="6" fill="#fff" stroke="#0e5f5c"/>
+  <text x="850" y="385" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Input</text>
+  <text x="850" y="402" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">parser</text>
+  <line x1="520" y1="390" x2="545" y2="390" stroke="#3d4f63" stroke-width="1.6"/>
+  <line x1="655" y1="390" x2="680" y2="390" stroke="#3d4f63" stroke-width="1.6"/>
+  <line x1="780" y1="390" x2="805" y2="390" stroke="#3d4f63" stroke-width="1.6"/>
+
+  <rect x="940" y="320" width="420" height="120" rx="8" fill="#fffcf7" stroke="#cfc6b6"/>
+  <text x="955" y="345" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">4. Running / monitoring system</text>
+  <rect x="955" y="365" width="120" height="50" rx="6" fill="#fff6ef" stroke="#8a3b12"/>
+  <text x="1015" y="385" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Job / queue</text>
+  <text x="1015" y="402" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">dashboards</text>
+  <rect x="1090" y="365" width="120" height="50" rx="6" fill="#fff6ef" stroke="#8a3b12"/>
+  <text x="1150" y="385" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Upload /</text>
+  <text x="1150" y="402" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">pipeline alerts</text>
+  <rect x="1225" y="365" width="120" height="50" rx="6" fill="#fff6ef" stroke="#8a3b12"/>
+  <text x="1285" y="385" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">API / worker</text>
+  <text x="1285" y="402" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">health</text>
+
+  <rect x="40" y="570" width="650" height="200" rx="8" fill="#fffcf7" stroke="#cfc6b6"/>
+  <text x="55" y="595" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">5a. Science module S1 - wellness / lifestyle</text>
+  <rect x="55" y="615" width="100" height="44" rx="6" fill="#fff" stroke="#0e5f5c"/>
+  <text x="105" y="635" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">S1 parser</text>
+  <text x="105" y="650" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">input</text>
+  <rect x="170" y="615" width="110" height="44" rx="6" fill="#fff" stroke="#0e5f5c"/>
+  <text x="225" y="635" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">genotype-json</text>
+  <text x="225" y="650" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">vcf-parser</text>
+  <rect x="295" y="615" width="90" height="44" rx="6" fill="#fff" stroke="#0e5f5c"/>
+  <text x="340" y="635" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">ethnicity</text>
+  <text x="340" y="650" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">fetch</text>
+  <rect x="400" y="615" width="100" height="44" rx="6" fill="#fff" stroke="#0e5f5c"/>
+  <text x="450" y="635" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">gtxplorer</text>
+  <text x="450" y="650" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">run</text>
+  <rect x="515" y="615" width="150" height="44" rx="6" fill="#fff" stroke="#0e5f5c"/>
+  <text x="590" y="635" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">S1 output parser</text>
+  <text x="590" y="650" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">missing SNPs / notify</text>
+  <line x1="155" y1="637" x2="170" y2="637" stroke="#3d4f63" stroke-width="1.6"/>
+  <line x1="280" y1="637" x2="295" y2="637" stroke="#3d4f63" stroke-width="1.6"/>
+  <line x1="385" y1="637" x2="400" y2="637" stroke="#3d4f63" stroke-width="1.6"/>
+  <line x1="500" y1="637" x2="515" y2="637" stroke="#3d4f63" stroke-width="1.6"/>
+  <rect x="55" y="680" width="150" height="36" rx="6" fill="#e7f3f2" stroke="#0e5f5c"/>
+  <text x="130" y="702" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Fitness report</text>
+  <rect x="220" y="680" width="150" height="36" rx="6" fill="#e7f3f2" stroke="#0e5f5c"/>
+  <text x="295" y="702" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Skincare report</text>
+  <rect x="385" y="680" width="150" height="36" rx="6" fill="#e7f3f2" stroke="#0e5f5c"/>
+  <text x="460" y="702" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Nutrition report</text>
+  <rect x="550" y="680" width="120" height="36" rx="6" fill="#e7f3f2" stroke="#0e5f5c"/>
+  <text x="610" y="702" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Questionnaires</text>
+  <text x="345" y="745" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">recommendations / supplements / follow-up / public user view</text>
+
+  <rect x="720" y="570" width="640" height="200" rx="8" fill="#fffcf7" stroke="#cfc6b6"/>
+  <text x="735" y="595" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">5b. Science module S2 - clinical / hereditary</text>
+  <rect x="735" y="615" width="100" height="44" rx="6" fill="#fff" stroke="#0e5f5c"/>
+  <text x="785" y="635" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">S2 parser</text>
+  <text x="785" y="650" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">input</text>
+  <rect x="850" y="615" width="130" height="44" rx="6" fill="#fff" stroke="#0e5f5c"/>
+  <text x="915" y="635" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">clinX + phenotype</text>
+  <text x="915" y="650" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">existing module</text>
+  <rect x="995" y="615" width="130" height="44" rx="6" fill="#fff" stroke="#0e5f5c"/>
+  <text x="1060" y="635" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">gt-med.tsv</text>
+  <text x="1060" y="650" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">output parser</text>
+  <rect x="1140" y="615" width="190" height="44" rx="6" fill="#fff" stroke="#0e5f5c"/>
+  <text x="1235" y="635" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">geneReview optional</text>
+  <text x="1235" y="650" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">variant-reporter</text>
+  <line x1="835" y1="637" x2="850" y2="637" stroke="#3d4f63" stroke-width="1.6"/>
+  <line x1="980" y1="637" x2="995" y2="637" stroke="#3d4f63" stroke-width="1.6"/>
+  <line x1="1125" y1="637" x2="1140" y2="637" stroke="#3d4f63" stroke-width="1.6"/>
+  <rect x="735" y="680" width="160" height="36" rx="6" fill="#e7f3f2" stroke="#0e5f5c"/>
+  <text x="815" y="702" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Variant display</text>
+  <rect x="910" y="680" width="160" height="36" rx="6" fill="#e7f3f2" stroke="#0e5f5c"/>
+  <text x="990" y="702" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Clinician review</text>
+  <rect x="1085" y="680" width="160" height="36" rx="6" fill="#e7f3f2" stroke="#0e5f5c"/>
+  <text x="1165" y="702" text-anchor="middle" fill="#1e2430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Report generation</text>
+  <text x="1040" y="745" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">physician view / approve / follow-up / optional GC</text>
+
+  <text x="700" y="900" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">Credits: hold at start, capture on success, release on failure. task_id = job.id. PDF generated once; app downloads later.</text>
+  <text x="700" y="920" text-anchor="middle" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">Welcome: partner contact + customer app QR. Delivery contract: docs/workflow.md</text>
+  <text x="40" y="960" fill="#5c6570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">File: docs/workflow-overview.png</text>
+</svg>

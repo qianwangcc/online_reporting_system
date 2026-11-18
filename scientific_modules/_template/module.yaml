@@ -1,0 +1,42 @@
+# Copy and edit. `code` must match config/platform.yaml services[].code
+code: _template
+display_name: Template scientific module
+description: >
+  Replace this with the real service description. This file tells the portal
+  what output kinds exist and whether intermediate artifacts may be shown.
+
+# Hint only — real pool membership stays in config/platform.yaml workers.pools
+pool_hint: short   # short | long
+
+# Entrypoint relative to this module folder (bridge will call this)
+entrypoint: src/run.py
+
+outputs:
+  # Final customer-facing artifacts (always candidates for the report page)
+  - id: report_html
+    kind: html
+    path: output/final/report.html
+    display: true
+    role: final
+  - id: report_pdf
+    kind: pdf
+    path: output/final/report.pdf
+    display: true
+    role: final
+
+  # Intermediate examples — set display false if the service should not show them
+  - id: qc_summary
+    kind: json
+    path: output/intermediate/qc_summary.json
+    display: false
+    role: intermediate
+  - id: staged_table
+    kind: html
+    path: output/intermediate/staged_table.html
+    display: false          # flip to true when this service needs in-portal intermediates
+    role: intermediate
+
+# Optional: dedicated UI owner for this module's result views
+report_ui:
+  owner_role: S3            # team plan role code; replace with a name later
+  fragment_dir: report_ui   # optional; empty means use default portal HTML/PDF viewer

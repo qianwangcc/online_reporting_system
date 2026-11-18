@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+data/
+backend.egg-info/
+*.egg-info/
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+
+# local / generated
+*.swp
+.idea/
+.vscode/
+scientific_modules/**/__pycache__/
+backend/**/__pycache__/
+data/
+.env
+.env.*
+!.env.example

@@ -1,0 +1,128 @@
+# Source of truth for features, services, roles, and limits.
+# Secrets stay in the environment, not in this file.
+# Reload applies catalog and role changes. It does not delete users, cases, or reports.
+
+features:
+  checkout: "off"                # off | demo | provider — off: partners get credits via admin/contract (no web buy)
+  clinical_use_banner: true
+  genetic_counseling: true
+  ai_assistant: true
+
+# Public Welcome / delivery channels (partner web portal vs customer app).
+delivery:
+  partner_contact_email: "partnerships@example.com"
+  partner_contact_note: >
+    Business partners: reach out to collaborate. We enable portal access, credits,
+    and case workflows for your team.
+  consumer_app:
+    label: Customer app
+    # Set landing_url (or store URLs) when the app is published; Welcome shows a QR code.
+    landing_url: ""
+    ios_url: ""
+    android_url: ""
+
+storage:
+  # local: used on this host because MinIO images could not be pulled.
+  # Switch back to minio or s3 when those registries are reachable.
+  backend: local                 # local | minio | s3
+  upload_mode: proxy             # proxy | presigned
+  max_upload_mb: 2048
+  retention_days: 365
+  quota_gb_per_owner: 50
+
+# Declared metadata required when attaching each input kind (phase 1: VCF only).
+input_kinds:
+  vcf_single_sample:
+    genome_builds: [hg18, hg19, hg38]
+    panels: [WGS, WES, CircleDNA]
+
+workers:
+  pools:
+    - name: short
+      services: [dna_test, vcf_preprocessing]
+      concurrency: 2
+    - name: long
+      services: [variant_interpretation]
+      concurrency: 1
+
+services:
+  # Keep these codes stable: plugins, worker pools, credits, and past jobs use them.
+  # Change display_name / estimated_minutes for what users see on the website.
+  - code: dna_test
+    enabled: true
+    display_name: Wellness Genome Report
+    description: >
+      Upload a VCF, review genotype signals, interpret wellness-related traits,
+      combine them with lifetime questionnaires, and receive personalized wellness
+      recommendations.
+    price: 1
+    estimated_minutes: 10
+    executor: stub               # stub | pipeline
+    input: vcf_single_sample
+    ai: false
+    actions: []
+  - code: variant_interpretation
+    enabled: true
+    display_name: Hereditary Cancer & Carrier Report
+    description: >
+      Upload a VCF for cancer-related and carrier-status variant interpretation,
+      then review the report and request genetic counseling when needed.
+    price: 1
+    estimated_minutes: 60
+    executor: stub
+    input: vcf_single_sample
+    ai: true
+    actions: [genetic_counseling]
+  - code: vcf_preprocessing
+    enabled: true
+    display_name: VCF Preprocessing
+    description: >
+      Inspect a single-sample VCF (provenance, variant classes, quality, genotypes)
+      and liftOver coordinates to hg19 when the declared genome build is not hg19.
+      Produces a QC summary and a preprocessed VCF for downstream services.
+    price: 1
+    estimated_minutes: 5
+    executor: pipeline
+    input: vcf_single_sample
+    ai: false
+    actions: []
+
+roles:
+  - code: individual
+    account_type: public
+    # ai.use lets an individual ask questions about an interpretation report.
+    permissions: [cases.own, orders.create, reports.read, actions.request, ai.use]
+  - code: partner_member
+    account_type: business
+    permissions: [cases.org, reports.read, actions.request, ai.use]
+  - code: partner_admin
+    account_type: business
+    permissions: [cases.org, users.invite_org, orders.create, reports.read, actions.request, ai.use]
+  - code: ops_admin
+    permissions: [users.read, jobs.read_all, jobs.retry, audit.read]
+  - code: superadmin
+    # Include cases.own / reports / AI so the bootstrap admin can run the customer flow in demos.
+    permissions:
+      [
+        users.create,
+        users.read,
+        users.assign_role,
+        orgs.manage,
+        jobs.read_all,
+        jobs.retry,
+        credits.adjust,
+        orders.read,
+        services.reload,
+        audit.read,
+        cases.own,
+        reports.read,
+        actions.request,
+        ai.use,
+      ]
+
+ai:
+  enabled: true
+  provider: stub                 # stub | openai_compatible
+  model: ""
+  surfaces: [report]
+  disclaimer: "This assistant explains the report on file. It is not a clinical diagnosis."

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ors-scientific-module-input-validation",
+  "title": "input/validation.json",
+  "type": "object",
+  "required": ["ok", "sample_name", "genome_build", "panel", "path"],
+  "additionalProperties": false,
+  "properties": {
+    "ok": { "type": "boolean" },
+    "path": { "type": "string", "description": "Relative path under the task folder, e.g. input/sample.vcf.gz" },
+    "sample_name": { "type": "string" },
+    "genome_build": { "type": "string" },
+    "panel": { "type": "string" },
+    "size_bytes": { "type": "integer" },
+    "checksum_sha256": { "type": "string" },
+    "single_sample": { "type": "boolean" },
+    "messages": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

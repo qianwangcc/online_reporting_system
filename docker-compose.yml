@@ -1,0 +1,109 @@
+services:
+  postgres:
+    image: postgres:16
+    networks: [ors]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-reporting}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-reporting}
+      POSTGRES_DB: ${POSTGRES_DB:-reporting}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-reporting}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      network: host
+    networks:
+      ors:
+        ipv4_address: 172.28.50.10
+    environment:
+      ORS_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-reporting}:${POSTGRES_PASSWORD:-reporting}@postgres:5432/${POSTGRES_DB:-reporting}
+      ORS_STORAGE_LOCAL_PATH: /data/objects
+      ORS_MODULE_WORK_ROOT: /data/objects/module_work
+      ORS_SCIENTIFIC_MODULES_ROOT: /app/scientific_modules
+      ORS_SESSION_SECRET: ${ORS_SESSION_SECRET:-change-me}
+      ORS_BOOTSTRAP_ADMIN_EMAIL: ${ORS_BOOTSTRAP_ADMIN_EMAIL:-admin@example.com}
+      ORS_BOOTSTRAP_ADMIN_PASSWORD: ${ORS_BOOTSTRAP_ADMIN_PASSWORD:-change-me-please}
+      ORS_STUB_WAIT_SECONDS: ${ORS_STUB_WAIT_SECONDS:-0}
+      ORS_CORS_ORIGINS: ${ORS_CORS_ORIGINS:-http://localhost:8088,http://127.0.0.1:8088,http://192.168.7.241:8088}
+      WORKER_POOL: ""
+    volumes:
+      # Host path outside the repo so object data does not grow the image or the git tree.
+      - ${ORS_OBJECTS_HOST_PATH:-/mnt/storage/standard_genetics_system}:/data/objects
+      - ./scientific_modules:/app/scientific_modules:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+  worker-short:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      network: host
+    networks: [ors]
+    environment:
+      ORS_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-reporting}:${POSTGRES_PASSWORD:-reporting}@postgres:5432/${POSTGRES_DB:-reporting}
+      ORS_STORAGE_LOCAL_PATH: /data/objects
+      ORS_MODULE_WORK_ROOT: /data/objects/module_work
+      ORS_SCIENTIFIC_MODULES_ROOT: /app/scientific_modules
+      ORS_SESSION_SECRET: ${ORS_SESSION_SECRET:-change-me}
+      ORS_STUB_WAIT_SECONDS: ${ORS_STUB_WAIT_SECONDS:-0}
+      WORKER_POOL: short
+    volumes:
+      - ${ORS_OBJECTS_HOST_PATH:-/mnt/storage/standard_genetics_system}:/data/objects
+      - ./scientific_modules:/app/scientific_modules:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["python", "-m", "worker"]
+
+  worker-long:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      network: host
+    networks: [ors]
+    environment:
+      ORS_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-reporting}:${POSTGRES_PASSWORD:-reporting}@postgres:5432/${POSTGRES_DB:-reporting}
+      ORS_STORAGE_LOCAL_PATH: /data/objects
+      ORS_MODULE_WORK_ROOT: /data/objects/module_work
+      ORS_SCIENTIFIC_MODULES_ROOT: /app/scientific_modules
+      ORS_SESSION_SECRET: ${ORS_SESSION_SECRET:-change-me}
+      ORS_STUB_WAIT_SECONDS: ${ORS_STUB_WAIT_SECONDS:-0}
+      WORKER_POOL: long
+    volumes:
+      - ${ORS_OBJECTS_HOST_PATH:-/mnt/storage/standard_genetics_system}:/data/objects
+      - ./scientific_modules:/app/scientific_modules:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["python", "-m", "worker"]
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      network: host
+    # Host networking: published Docker ports do not answer on this machine.
+    network_mode: host
+    depends_on:
+      - api
+    volumes:
+      - ./frontend/nginx.host.conf:/etc/nginx/conf.d/default.conf:ro
+
+networks:
+  ors:
+    # Explicit subnet: this host's Docker default address pools are exhausted.
+    ipam:
+      config:
+        - subnet: 172.28.50.0/24
+
+volumes:
+  pgdata:

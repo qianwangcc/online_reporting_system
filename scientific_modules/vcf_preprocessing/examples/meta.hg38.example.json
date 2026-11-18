@@ -1,0 +1,25 @@
+{
+  "task_id": "00000000-0000-0000-0000-00000000pre2",
+  "service_code": "vcf_preprocessing",
+  "case": {
+    "id": "00000000-0000-0000-0000-0000000000aa",
+    "label": "Demo preprocess hg38",
+    "subject_name": "Demo preprocess hg38",
+    "subject_contact": "demo@example.com",
+    "subject_dob": null,
+    "external_task_id": null
+  },
+  "vcf": {
+    "original_name": "sample.vcf",
+    "sample_name": "sampleA",
+    "genome_build": "hg38",
+    "panel": "WGS",
+    "size_bytes": 1024,
+    "checksum_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  },
+  "intake": {},
+  "module": {
+    "max_variant_scan": 200000,
+    "allow_skip_liftover": false
+  }
+}

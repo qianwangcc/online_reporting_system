@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ors-scientific-module-output-manifest",
+  "title": "output/manifest.json",
+  "type": "object",
+  "required": ["task_id", "service_code", "status", "artifacts"],
+  "additionalProperties": false,
+  "properties": {
+    "task_id": { "type": "string" },
+    "service_code": { "type": "string" },
+    "status": { "type": "string", "enum": ["succeeded", "failed"] },
+    "error_message": { "type": ["string", "null"] },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "path", "role", "display"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "kind": {
+            "type": "string",
+            "description": "html | pdf | json | tsv | image | other"
+          },
+          "path": {
+            "type": "string",
+            "description": "Path relative to the task folder"
+          },
+          "role": { "type": "string", "enum": ["final", "intermediate"] },
+          "display": {
+            "type": "boolean",
+            "description": "If true, portal may link this artifact on the job page"
+          },
+          "label": { "type": "string" },
+          "size_bytes": { "type": "integer" }
+        }
+      }
+    }
+  }
+}

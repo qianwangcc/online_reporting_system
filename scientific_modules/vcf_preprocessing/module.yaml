@@ -1,0 +1,52 @@
+code: vcf_preprocessing
+display_name: VCF Preprocessing
+description: >
+  Inspect VCF provenance, variant classes, quality, and genotypes; liftOver to hg19
+  when genome_build is not hg19/GRCh37. Core inputs: VCF file + genome_build.
+
+pool_hint: short
+entrypoint: src/run.py
+
+inputs:
+  required:
+    - vcf_file
+    - genome_build
+  optional:
+    - panel
+    - sample_name
+
+outputs:
+  - id: report_html
+    kind: html
+    path: output/final/report.html
+    display: true
+    role: final
+  - id: preprocessed_vcf
+    kind: other
+    path: output/final/sample.hg19.vcf
+    display: false
+    role: final
+  - id: qc_summary
+    kind: json
+    path: output/intermediate/qc_summary.json
+    display: true
+    role: intermediate
+  - id: vcf_inspection
+    kind: json
+    path: output/intermediate/vcf_inspection.json
+    display: true
+    role: intermediate
+  - id: preprocess_log
+    kind: json
+    path: output/intermediate/preprocess_steps.json
+    display: false
+    role: intermediate
+  - id: liftover_unmapped
+    kind: tsv
+    path: output/intermediate/liftover_unmapped.tsv
+    display: false
+    role: intermediate
+
+report_ui:
+  owner_role: S3
+  fragment_dir: report_ui
